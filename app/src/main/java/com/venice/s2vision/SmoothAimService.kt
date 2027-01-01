@@ -18,6 +18,7 @@ class SmoothAimService : AccessibilityService() {
 override fun onServiceConnected() {
     super.onServiceConnected()
     instance = this
+    start()
 }
 
 override fun onDestroy() {
