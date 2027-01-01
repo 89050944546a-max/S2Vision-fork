@@ -28,9 +28,9 @@ override fun onDestroy() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var enabled = false
-    private var smooth = 6f          // 1..60: больше = плавнее
-    private val zone = 200            // радиус поиска вокруг прицела, px
-    private val redThreshold = 5     // сколько красных пикселей = враг
+    private var smooth = 4f          // 1..60: больше = плавнее
+    private val zone = 300            // радиус поиска вокруг прицела, px
+    private val redThreshold = 2     // сколько красных пикселей = враг
     private val tickMs = 16L          // ~60 Гц
 
     // текущая позиция «пальца» для плавного движения
