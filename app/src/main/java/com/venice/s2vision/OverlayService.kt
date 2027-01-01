@@ -137,6 +137,7 @@ class OverlayService : Service() {
             lastFrame = now
 
             val bmp = toBitmap(img)
+            SmoothAimService.instance?.onFrame(bitmap)
             val found = Vision.detect(
                 bmp,
                 prefs.getInt("minArea", 400).toDouble(),
