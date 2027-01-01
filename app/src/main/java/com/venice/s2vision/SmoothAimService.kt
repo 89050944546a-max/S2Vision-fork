@@ -61,6 +61,7 @@ override fun onDestroy() {
     // вызывается из вашего MediaProjection-колбэка с новым кадром
     fun onFrame(bmp: Bitmap) {
         if (!enabled) return
+        android.widget.Toast.makeText(applicationContext, "frame", android.widget.Toast.LENGTH_SHORT).show()
         val cx = bmp.width / 2
         val cy = bmp.height / 2
 
