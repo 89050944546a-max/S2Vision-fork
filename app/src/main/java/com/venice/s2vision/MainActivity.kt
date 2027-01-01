@@ -136,12 +136,14 @@ class MainActivity : Activity() {
             .putExtra(OverlayService.EXTRA_DATA, data)
 
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
+        SmoothAimService.instance?.start()
         note("ESP запущен")
         moveTaskToBack(true)
     }
 
     private fun stop() {
         stopService(Intent(this, OverlayService::class.java))
+        SmoothAimService.instance?.stop()
         note("ESP остановлен")
     }
 
