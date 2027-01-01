@@ -137,6 +137,7 @@ class MainActivity : Activity() {
 
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
         SmoothAimService.instance?.start()
+        note(if (SmoothAimService.instance != null) "S2 ON" else "S2 NULL")
         note("ESP запущен")
         moveTaskToBack(true)
     }
