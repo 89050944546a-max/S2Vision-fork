@@ -11,6 +11,19 @@ import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 
 class SmoothAimService : AccessibilityService() {
+    companion object {
+    var instance: SmoothAimService? = null
+}
+
+override fun onServiceConnected() {
+    super.onServiceConnected()
+    instance = this
+}
+
+override fun onDestroy() {
+    instance = null
+    super.onDestroy()
+}
 
     private val handler = Handler(Looper.getMainLooper())
     private var enabled = false
