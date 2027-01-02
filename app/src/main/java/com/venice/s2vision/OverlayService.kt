@@ -137,6 +137,7 @@ class OverlayService : Service() {
             lastFrame = now
 
             val bmp = toBitmap(img)
+            android.widget.Toast.makeText(this, "ovl", android.widget.Toast.LENGTH_SHORT).show()
             SmoothAimService.instance?.onFrame(bmp)
             val found = Vision.detect(
                 bmp,
