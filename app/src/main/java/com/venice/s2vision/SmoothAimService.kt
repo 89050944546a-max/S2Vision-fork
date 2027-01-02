@@ -19,6 +19,7 @@ override fun onServiceConnected() {
     super.onServiceConnected()
     instance = this
     start()
+    android.widget.Toast.makeText(this, "ovl", android.widget.Toast.LENGTH_SHORT).show()
 }
 
 override fun onDestroy() {
