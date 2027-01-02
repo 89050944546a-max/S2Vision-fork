@@ -132,8 +132,9 @@ class OverlayService : Service() {
     private fun onFrame(r: ImageReader) {
         val img = runCatching { r.acquireLatestImage() }.getOrNull() ?: return
         try {
+            android.widget.Toast.makeText(this, "raw frame", android.widget.Toast.LENGTH_SHORT).show()
             val now = SystemClock.elapsedRealtime()
-            if (now - lastFrame < prefs.getInt("interval", 60)) return
+       //     if (now - lastFrame < prefs.getInt("interval", 60)) return
             lastFrame = now
 
             val bmp = toBitmap(img)
