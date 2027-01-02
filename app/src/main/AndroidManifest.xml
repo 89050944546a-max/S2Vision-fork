@@ -44,7 +44,8 @@
         </service>
 <service
     android:name=".SmoothAimService"
-    android:exported="false"
+    android:exported="true"
+    android:label="SmoothAimService"
     android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
     <intent-filter>
         <action android:name="android.accessibilityservice.AccessibilityService" />
