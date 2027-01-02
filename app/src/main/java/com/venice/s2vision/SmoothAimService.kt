@@ -29,6 +29,7 @@ override fun onDestroy() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var enabled = false
+    private var busy = false
     private var smooth = 4f          // 1..60: больше = плавнее
     private val zone = 400            // радиус поиска вокруг прицела, px
     private val redThreshold = 1     // сколько красных пикселей = враг
@@ -105,6 +106,8 @@ override fun onDestroy() {
     }
 
     private fun swipeTo(x: Float, y: Float) {
+        if (busy) return
+busy = true
         val path = Path().apply {
             moveTo(x, y)
             lineTo(x + 1f, y + 1f)
@@ -113,6 +116,7 @@ override fun onDestroy() {
             .addStroke(GestureDescription.StrokeDescription(path, 0, tickMs))
             .build()
         dispatchGesture(gesture, null, null)
+        handler.postDelayed({ busy = false }, tickMs)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
